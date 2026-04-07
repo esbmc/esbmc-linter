@@ -1,0 +1,53 @@
+- id: esbmc
+  name: esbmc
+  entry: esbmc-lint
+  language: python
+  description: >
+    Run ESBMC bounded model checker on C/C++ files.
+    Checks bounds, pointer safety, division-by-zero, alignment,
+    undefined shift behavior, and user assertions by default.
+  types_or: [c, c++]
+  require_serial: false
+  minimum_pre_commit_version: "2.9.2"
+
+- id: esbmc-memory
+  name: esbmc (memory safety)
+  entry: esbmc-lint --memory-leak-check
+  language: python
+  description: >
+    Run ESBMC with memory-leak detection enabled in addition
+    to all default safety checks.
+  types_or: [c, c++]
+  require_serial: false
+  minimum_pre_commit_version: "2.9.2"
+
+- id: esbmc-overflow
+  name: esbmc (overflow)
+  entry: esbmc-lint --overflow-check
+  language: python
+  description: >
+    Run ESBMC with signed arithmetic overflow detection enabled
+    in addition to all default safety checks.
+  types_or: [c, c++]
+  require_serial: false
+  minimum_pre_commit_version: "2.9.2"
+
+- id: esbmc-python
+  name: esbmc (python)
+  entry: esbmc-lint
+  language: python
+  description: >
+    Run ESBMC bounded model checker on Python files.
+  types: [python]
+  require_serial: false
+  minimum_pre_commit_version: "2.9.2"
+
+- id: esbmc-solidity
+  name: esbmc (solidity)
+  entry: esbmc-lint --sol
+  language: python
+  description: >
+    Run ESBMC bounded model checker on Solidity smart contracts.
+  files: '\.sol$'
+  require_serial: false
+  minimum_pre_commit_version: "2.9.2"

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esbmc-linter"
+version = "0.1.0"
+description = "Pre-commit hooks for ESBMC, the Efficient SMT-based Context-Bounded Model Checker"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [{ name = "ESBMC Team", email = "esbmc@googlegroups.com" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+keywords = [
+    "esbmc",
+    "model-checking",
+    "formal-verification",
+    "pre-commit",
+    "linter",
+    "static-analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/esbmc/esbmc-linter"
+Repository = "https://github.com/esbmc/esbmc-linter"
+Issues = "https://github.com/esbmc/esbmc-linter/issues"
+ESBMC = "https://esbmc.org"
+
+[project.scripts]
+esbmc-lint = "esbmc_linter.hook:main"
